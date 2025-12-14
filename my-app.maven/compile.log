@@ -1,0 +1,65 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ----------------------< com.mycompany.app:my-app >----------------------
+[INFO] Building my-app 1.0-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.4.0:clean (default-clean) @ my-app ---
+[INFO] Deleting /home/mihai/third_party/test_errorprone/my-app.maven/target
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ my-app ---
+[INFO] skip non existing resourceDirectory /home/mihai/third_party/test_errorprone/my-app.maven/src/main/resources
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ my-app ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 2 source files with javac [debug release 21] to target/classes
+[INFO] /home/mihai/third_party/test_errorprone/my-app.maven/src/main/java/com/mycompany/app/ShortSet.java: /home/mihai/third_party/test_errorprone/my-app.maven/src/main/java/com/mycompany/app/ShortSet.java uses or overrides a deprecated API.
+[INFO] /home/mihai/third_party/test_errorprone/my-app.maven/src/main/java/com/mycompany/app/ShortSet.java: Recompile with -Xlint:deprecation for details.
+[INFO] -------------------------------------------------------------
+[WARNING] COMPILATION WARNING : 
+[INFO] -------------------------------------------------------------
+[WARNING] /home/mihai/third_party/test_errorprone/my-app.maven/src/main/java/com/mycompany/app/App.java:[6,8] [PrivateConstructorForUtilityClass] Classes which are not intended to be instantiated should be made non-instantiable with a private constructor. This includes utility classes (classes with only static members), and the main class.
+    (see https://errorprone.info/bugpattern/PrivateConstructorForUtilityClass)
+  Did you mean 'public final class App {'?
+[WARNING] /home/mihai/third_party/test_errorprone/my-app.maven/src/main/java/com/mycompany/app/App.java:[8,15] [SystemOut] Production code should not print to standard out or standard error. Standard out and standard error should only be used for debugging.
+    (see https://errorprone.info/bugpattern/SystemOut)
+[WARNING] /home/mihai/third_party/test_errorprone/my-app.maven/src/main/java/com/mycompany/app/ShortSet.java:[7,8] [PrivateConstructorForUtilityClass] Classes which are not intended to be instantiated should be made non-instantiable with a private constructor. This includes utility classes (classes with only static members), and the main class.
+    (see https://errorprone.info/bugpattern/PrivateConstructorForUtilityClass)
+  Did you mean 'public final class ShortSet {'?
+[WARNING] /home/mihai/third_party/test_errorprone/my-app.maven/src/main/java/com/mycompany/app/ShortSet.java:[9,11] [SystemOut] Production code should not print to standard out or standard error. Standard out and standard error should only be used for debugging.
+    (see https://errorprone.info/bugpattern/SystemOut)
+[WARNING] /home/mihai/third_party/test_errorprone/my-app.maven/src/main/java/com/mycompany/app/ShortSet.java:[9,52] [UnsafeLocaleUsage] Avoid using Locale.toString() since it produces a value that misleadingly looks like a locale identifier. Prefer using Locale.toLanguageTag() since it produces an IETF BCP 47-formatted string that can be deserialized back into a Locale.
+    (see https://errorprone.info/bugpattern/UnsafeLocaleUsage)
+  Did you mean 'System.out.println(new Locale("fr-CA").toLanguageTag());'?
+[WARNING] /home/mihai/third_party/test_errorprone/my-app.maven/src/main/java/com/mycompany/app/ShortSet.java:[9,24] [UnsafeLocaleUsage] Avoid using the Locale constructors. They do not check their arguments for well-formedness. Prefer using Locale.forLanguageTag(String) (which takes in an IETF BCP 47-formatted string) or a Locale.Builder (which throws exceptions when the input is not well-formed).
+    (see https://errorprone.info/bugpattern/UnsafeLocaleUsage)
+  Did you mean 'System.out.println(Locale.forLanguageTag("fr-CA").toString());'?
+[WARNING] /home/mihai/third_party/test_errorprone/my-app.maven/src/main/java/com/mycompany/app/ShortSet.java:[15,11] [SystemOut] Production code should not print to standard out or standard error. Standard out and standard error should only be used for debugging.
+    (see https://errorprone.info/bugpattern/SystemOut)
+[INFO] 7 warnings 
+[INFO] -------------------------------------------------------------
+[INFO] -------------------------------------------------------------
+[ERROR] COMPILATION ERROR : 
+[INFO] -------------------------------------------------------------
+[ERROR] /home/mihai/third_party/test_errorprone/my-app.maven/src/main/java/com/mycompany/app/ShortSet.java:[13,15] [CollectionIncompatibleType] Argument 'i - 1' should not be passed to this method; its type int is not compatible with its collection's type argument Short
+    (see https://errorprone.info/bugpattern/CollectionIncompatibleType)
+[INFO] 1 error
+[INFO] -------------------------------------------------------------
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  1.358 s
+[INFO] Finished at: 2025-12-14T14:54:37-08:00
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.13.0:compile (default-compile) on project my-app: Compilation failure
+[ERROR] /home/mihai/third_party/test_errorprone/my-app.maven/src/main/java/com/mycompany/app/ShortSet.java:[13,15] [CollectionIncompatibleType] Argument 'i - 1' should not be passed to this method; its type int is not compatible with its collection's type argument Short
+[ERROR]     (see https://errorprone.info/bugpattern/CollectionIncompatibleType)
+[ERROR] 
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException

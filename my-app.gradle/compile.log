@@ -1,0 +1,52 @@
+/home/mihai/third_party/test_errorprone/my-app.gradle/app/src/main/java/com/mycompany/app/ShortSet.java:7: warning: [PrivateConstructorForUtilityClass] Classes which are not intended to be instantiated should be made non-instantiable with a private constructor. This includes utility classes (classes with only static members), and the main class.
+public class ShortSet {
+       ^
+    (see https://errorprone.info/bugpattern/PrivateConstructorForUtilityClass)
+  Did you mean 'public final class ShortSet {'?
+/home/mihai/third_party/test_errorprone/my-app.gradle/app/src/main/java/com/mycompany/app/ShortSet.java:9: warning: [SystemOut] Production code should not print to standard out or standard error. Standard out and standard error should only be used for debugging.
+    System.out.println(new Locale("fr-CA").toString());
+          ^
+    (see https://errorprone.info/bugpattern/SystemOut)
+/home/mihai/third_party/test_errorprone/my-app.gradle/app/src/main/java/com/mycompany/app/ShortSet.java:9: warning: [UnsafeLocaleUsage] Avoid using Locale.toString() since it produces a value that misleadingly looks like a locale identifier. Prefer using Locale.toLanguageTag() since it produces an IETF BCP 47-formatted string that can be deserialized back into a Locale.
+    System.out.println(new Locale("fr-CA").toString());
+                                                   ^
+    (see https://errorprone.info/bugpattern/UnsafeLocaleUsage)
+  Did you mean 'System.out.println(new Locale("fr-CA").toLanguageTag());'?
+/home/mihai/third_party/test_errorprone/my-app.gradle/app/src/main/java/com/mycompany/app/ShortSet.java:9: warning: [UnsafeLocaleUsage] Avoid using the Locale constructors. They do not check their arguments for well-formedness. Prefer using Locale.forLanguageTag(String) (which takes in an IETF BCP 47-formatted string) or a Locale.Builder (which throws exceptions when the input is not well-formed).
+    System.out.println(new Locale("fr-CA").toString());
+                       ^
+    (see https://errorprone.info/bugpattern/UnsafeLocaleUsage)
+  Did you mean 'System.out.println(Locale.forLanguageTag("fr-CA").toString());'?
+/home/mihai/third_party/test_errorprone/my-app.gradle/app/src/main/java/com/mycompany/app/ShortSet.java:13: error: [CollectionIncompatibleType] Argument 'i - 1' should not be passed to this method; its type int is not compatible with its collection's type argument Short
+      s.remove(i - 1);
+              ^
+    (see https://errorprone.info/bugpattern/CollectionIncompatibleType)
+/home/mihai/third_party/test_errorprone/my-app.gradle/app/src/main/java/com/mycompany/app/ShortSet.java:15: warning: [SystemOut] Production code should not print to standard out or standard error. Standard out and standard error should only be used for debugging.
+    System.out.println(s.size());
+          ^
+    (see https://errorprone.info/bugpattern/SystemOut)
+/home/mihai/third_party/test_errorprone/my-app.gradle/app/src/main/java/com/mycompany/app/App.java:6: warning: [PrivateConstructorForUtilityClass] Classes which are not intended to be instantiated should be made non-instantiable with a private constructor. This includes utility classes (classes with only static members), and the main class.
+public class App {
+       ^
+    (see https://errorprone.info/bugpattern/PrivateConstructorForUtilityClass)
+  Did you mean 'public final class App {'?
+/home/mihai/third_party/test_errorprone/my-app.gradle/app/src/main/java/com/mycompany/app/App.java:8: warning: [SystemOut] Production code should not print to standard out or standard error. Standard out and standard error should only be used for debugging.
+        System.out.println("Hello World!");
+              ^
+    (see https://errorprone.info/bugpattern/SystemOut)
+Note: /home/mihai/third_party/test_errorprone/my-app.gradle/app/src/main/java/com/mycompany/app/ShortSet.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+1 error
+7 warnings
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':app:compileJava'.
+> Compilation failed; see the compiler error output for details.
+
+* Try:
+> Run with --info option to get more log output.
+> Run with --scan to get full insights.
+
+BUILD FAILED in 1s

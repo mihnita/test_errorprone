@@ -1,0 +1,42 @@
+Buildfile: /home/mihai/third_party/test_errorprone/my-app.ant/build.xml
+[2;36m    [javac] Compiling 2 source files to /home/mihai/third_party/test_errorprone/my-app.ant/build[m
+[2;35m    [javac] /home/mihai/third_party/test_errorprone/my-app.ant/src/com/mycompany/app/App.java:6: warning: [PrivateConstructorForUtilityClass] Classes which are not intended to be instantiated should be made non-instantiable with a private constructor. This includes utility classes (classes with only static members), and the main class.[m
+[2;35m    [javac] public class App {[m
+[2;35m    [javac]        ^[m
+[2;35m    [javac]     (see https://errorprone.info/bugpattern/PrivateConstructorForUtilityClass)[m
+[2;35m    [javac]   Did you mean 'public final class App {'?[m
+[2;35m    [javac] /home/mihai/third_party/test_errorprone/my-app.ant/src/com/mycompany/app/App.java:8: warning: [SystemOut] Production code should not print to standard out or standard error. Standard out and standard error should only be used for debugging.[m
+[2;35m    [javac]         System.out.println("Hello World!");[m
+[2;35m    [javac]               ^[m
+[2;35m    [javac]     (see https://errorprone.info/bugpattern/SystemOut)[m
+[2;35m    [javac] /home/mihai/third_party/test_errorprone/my-app.ant/src/com/mycompany/app/ShortSet.java:7: warning: [PrivateConstructorForUtilityClass] Classes which are not intended to be instantiated should be made non-instantiable with a private constructor. This includes utility classes (classes with only static members), and the main class.[m
+[2;35m    [javac] public class ShortSet {[m
+[2;35m    [javac]        ^[m
+[2;35m    [javac]     (see https://errorprone.info/bugpattern/PrivateConstructorForUtilityClass)[m
+[2;35m    [javac]   Did you mean 'public final class ShortSet {'?[m
+[2;35m    [javac] /home/mihai/third_party/test_errorprone/my-app.ant/src/com/mycompany/app/ShortSet.java:9: warning: [SystemOut] Production code should not print to standard out or standard error. Standard out and standard error should only be used for debugging.[m
+[2;35m    [javac]     System.out.println(new Locale("fr-CA").toString());[m
+[2;35m    [javac]           ^[m
+[2;35m    [javac]     (see https://errorprone.info/bugpattern/SystemOut)[m
+[2;35m    [javac] /home/mihai/third_party/test_errorprone/my-app.ant/src/com/mycompany/app/ShortSet.java:9: warning: [UnsafeLocaleUsage] Avoid using Locale.toString() since it produces a value that misleadingly looks like a locale identifier. Prefer using Locale.toLanguageTag() since it produces an IETF BCP 47-formatted string that can be deserialized back into a Locale.[m
+[2;35m    [javac]     System.out.println(new Locale("fr-CA").toString());[m
+[2;35m    [javac]                                                    ^[m
+[2;35m    [javac]     (see https://errorprone.info/bugpattern/UnsafeLocaleUsage)[m
+[2;35m    [javac]   Did you mean 'System.out.println(new Locale("fr-CA").toLanguageTag());'?[m
+[2;35m    [javac] /home/mihai/third_party/test_errorprone/my-app.ant/src/com/mycompany/app/ShortSet.java:9: warning: [UnsafeLocaleUsage] Avoid using the Locale constructors. They do not check their arguments for well-formedness. Prefer using Locale.forLanguageTag(String) (which takes in an IETF BCP 47-formatted string) or a Locale.Builder (which throws exceptions when the input is not well-formed).[m
+[2;35m    [javac]     System.out.println(new Locale("fr-CA").toString());[m
+[2;35m    [javac]                        ^[m
+[2;35m    [javac]     (see https://errorprone.info/bugpattern/UnsafeLocaleUsage)[m
+[2;35m    [javac]   Did you mean 'System.out.println(Locale.forLanguageTag("fr-CA").toString());'?[m
+[2;35m    [javac] /home/mihai/third_party/test_errorprone/my-app.ant/src/com/mycompany/app/ShortSet.java:13: error: [CollectionIncompatibleType] Argument 'i - 1' should not be passed to this method; its type int is not compatible with its collection's type argument Short[m
+[2;35m    [javac]       s.remove(i - 1);[m
+[2;35m    [javac]               ^[m
+[2;35m    [javac]     (see https://errorprone.info/bugpattern/CollectionIncompatibleType)[m
+[2;35m    [javac] /home/mihai/third_party/test_errorprone/my-app.ant/src/com/mycompany/app/ShortSet.java:15: warning: [SystemOut] Production code should not print to standard out or standard error. Standard out and standard error should only be used for debugging.[m
+[2;35m    [javac]     System.out.println(s.size());[m
+[2;35m    [javac]           ^[m
+[2;35m    [javac]     (see https://errorprone.info/bugpattern/SystemOut)[m
+[2;35m    [javac] Note: /home/mihai/third_party/test_errorprone/my-app.ant/src/com/mycompany/app/ShortSet.java uses or overrides a deprecated API.[m
+[2;35m    [javac] Note: Recompile with -Xlint:deprecation for details.[m
+[2;35m    [javac] 1 error[m
+[2;35m    [javac] 7 warnings[m

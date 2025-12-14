@@ -8,6 +8,8 @@
 plugins {
     // Apply the application plugin to add support for building a CLI application in Java.
     id 'application'
+    // See https://github.com/tbroyer/gradle-errorprone-plugin
+    id("net.ltgt.errorprone") version "4.2.0"
 }
 
 repositories {
@@ -23,6 +25,9 @@ dependencies {
 
     // This dependency is used by the application.
     implementation libs.guava
+
+    // See https://github.com/tbroyer/gradle-errorprone-plugin
+    errorprone("com.google.errorprone:error_prone_core:2.45.0")
 }
 
 // Apply a specific Java toolchain to ease working on different environments.
@@ -40,4 +45,15 @@ application {
 tasks.named('test') {
     // Use JUnit Platform for unit tests.
     useJUnitPlatform()
+}
+
+// See https://github.com/tbroyer/gradle-errorprone-plugin
+tasks.compileJava {
+    // Error:
+    //   Could not set unknown property 'allSuggestionsAsWarnings' for  of type
+    //   net.ltgt.gradle.errorprone.ErrorProneOptions
+    // Option added to the plugin on Jun 26, 2025, but the last plugin version
+    // in Maven Central is 4.2.0, May 15, 2025
+    // options.errorprone.allSuggestionsAsWarnings = true
+    options.errorprone.allDisabledChecksAsWarnings = true
 }
